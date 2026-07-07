@@ -1,0 +1,28 @@
+services:
+  api:
+    build: .
+    ports:
+      - "8000:8000"
+    environment:
+      FORENSICS_LLM_PROVIDER: ${FORENSICS_LLM_PROVIDER:-mock}
+      OPENAI_API_KEY: ${OPENAI_API_KEY:-}
+      FORENSICS_OPENAI_MODEL: ${FORENSICS_OPENAI_MODEL:-gpt-4o-mini}
+    volumes:
+      - forensics-data:/data
+
+  ui:
+    build: .
+    command: ["forensics", "ui", "--port", "8501"]
+    ports:
+      - "8501:8501"
+    environment:
+      FORENSICS_LLM_PROVIDER: ${FORENSICS_LLM_PROVIDER:-mock}
+      OPENAI_API_KEY: ${OPENAI_API_KEY:-}
+      FORENSICS_OPENAI_MODEL: ${FORENSICS_OPENAI_MODEL:-gpt-4o-mini}
+    volumes:
+      - forensics-data:/data
+    depends_on:
+      - api
+
+volumes:
+  forensics-data:
